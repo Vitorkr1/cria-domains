@@ -1,0 +1,14 @@
+{
+  "name": "cria-domains", "version": "1.0.0", "private": true, "type": "module",
+  "engines": { "node": ">=22.12 <25" },
+  "scripts": {
+    "dev": "concurrently -k \"node --watch server/index.js\" \"vite --host 127.0.0.1\"",
+    "build": "vite build", "start": "node server/index.js",
+    "db:migrate": "node scripts/migrate.js", "user:create": "node scripts/create-user.js",
+    "user:reset": "node scripts/reset-password.js", "data:import": "node scripts/import.js",
+    "test": "node --test --test-concurrency=1 tests/*.test.js", "test:e2e": "playwright test",
+    "check": "npm test && npm run build"
+  },
+  "dependencies": { "cookie-parser": "^1.4.7", "dotenv": "^17.2.3", "express": "^5.2.1", "express-rate-limit": "^8.2.1", "helmet": "^8.1.0", "pg": "^8.16.3", "react": "^19.2.0", "react-dom": "^19.2.0", "zod": "^4.1.13", "lucide-react": "^0.468.0" },
+  "devDependencies": { "@playwright/test": "^1.57.0", "@vitejs/plugin-react": "^5.1.1", "concurrently": "^9.2.1", "vite": "^7.2.4", "supertest": "^7.1.4", "ajv": "^8.17.1", "yaml": "^2.8.2" }
+}
