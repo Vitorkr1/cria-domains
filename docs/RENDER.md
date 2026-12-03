@@ -1,7 +1,7 @@
 # Hospedagem e importação no Render
 
 1. No Render, conecte o novo repositório privado e escolha New > Blueprint, com render.yaml. Revise a estimativa: mantenha ambos os recursos free. Não aceite upgrade pago sem autorização.
-2. Defina APP_ORIGIN como a URL HTTPS definitiva do serviço, sem barra final. O DATABASE_URL será ligado ao Postgres pelo blueprint. O build executa npm ci e npm run build; o início aplica migrações com trava transacional. Health check: /api/health.
+2. Defina APP_ORIGIN como a URL HTTPS definitiva do serviço, sem barra final. O DATABASE_URL será ligado ao Postgres pelo blueprint. O build executa npm ci --include=dev e npm run build; o início aplica migrações com trava transacional. Health check: /api/health.
 3. Aguarde o deploy e confira o health check. Não há usuário ou senha padrão.
 4. Para criar o usuário sem depender do console pago, clone o repositório no seu computador, rode npm ci e copie .env.example para .env. Configure DATABASE_URL com a **External Database URL** do Postgres Render. Configure DATABASE_SSL=true e o certificado CA se exigido pelo endpoint. Não desative a validação TLS. Autorize apenas seu IP nas regras de acesso externo ao banco.
 5. Execute npm run user:create. Guarde o Workspace ID apresentado. Digite uma senha forte no prompt protegido. Nunca coloque senhas no comando, no GitHub ou no chat.
